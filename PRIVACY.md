@@ -2,7 +2,7 @@
 
 *English version: [PRIVACY.en.md](PRIVACY.en.md)*
 
-Ultimo aggiornamento: 2026-11-26
+Ultimo aggiornamento: 2026-12-12
 
 JD Link Sender è un'estensione per browser che invia link e container crittografati a un'istanza
 di JDownloader 2 (interfaccia ClickNLoad2) scelta e configurata dall'utente.
@@ -14,7 +14,17 @@ di JDownloader 2 (interfaccia ClickNLoad2) scelta e configurata dall'utente.
   sull'icona dell'estensione o usa la sua scorciatoia da tastiera, l'estensione legge il contenuto HTML/DOM di quella pagina o link per individuare blocchi CNL2
   crittografati, liste di link e l'eventuale password degli archivi ("Password: …"), che viene
   proposta nel popup e inviata solo a JDownloader. Questa lettura avviene solo su azione esplicita dell'utente, mai
-  in background o su pagine non selezionate.
+  in background o su pagine non selezionate, con l'unica eccezione descritta nel punto seguente.
+- **Pagine container di filecrypt**: sulle pagine `filecrypt.cc/Container/…` e
+  `filecrypt.co/Container/…`, aperte dall'utente, l'estensione controlla la pagina e, dopo che
+  l'utente ha risolto il captcha del sito, legge i dati Click'n'Load che la pagina contiene (il
+  container crittografato e il nome del pacchetto) e il testo della pagina, nel quale cerca
+  l'eventuale password dell'archivio, per proporli nel popup di conferma. Non risolve né aggira il captcha e non invia nulla senza la conferma dell'utente nel
+  popup. La funzione si disattiva insieme a quella dei pulsanti Click'n'Load, dalla pagina Opzioni.
+- **Decifratura dei container**: i container CNL2 crittografati vengono decifrati localmente nel
+  browser (come fa JDownloader) solo per mostrare i link nel popup e far scegliere gli hoster;
+  i link ottenuti vengono trattati come gli altri link (inviati solo all'istanza JDownloader
+  dell'utente e, dopo l'invio, registrati nella cronologia locale descritta sotto).
 - **Richieste Click'n'Load dei siti**: quando un sito invia link al JDownloader locale
   (`http://127.0.0.1:9666/flash/...`), di solito perché l'utente ha premuto il suo pulsante
   Click'n'Load, l'estensione legge i dati di quella sola richiesta (link o container
