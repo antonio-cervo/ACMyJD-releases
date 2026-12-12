@@ -2,7 +2,7 @@
 
 *Versione italiana: [PRIVACY.md](PRIVACY.md)*
 
-Last updated: 2026-11-26
+Last updated: 2026-12-12
 
 JD Link Sender is a browser extension that sends links and encrypted containers to a
 JDownloader 2 instance (ClickNLoad2 interface) chosen and configured by the user.
@@ -14,7 +14,18 @@ JDownloader 2 instance (ClickNLoad2 interface) chosen and configured by the user
   its keyboard shortcut, the extension reads the HTML/DOM
   content of that page or link to detect encrypted CNL2 blocks, link lists and any archive
   password ("Password: …"), which is shown in the popup and only sent to JDownloader. This reading only
-  happens on the user's explicit action, never in the background or on unselected pages.
+  happens on the user's explicit action, never in the background or on unselected pages, with the
+  only exception described in the next item.
+- **filecrypt container pages**: on `filecrypt.cc/Container/…` and `filecrypt.co/Container/…`
+  pages opened by the user, the extension watches the page and, after the user has solved the
+  site's captcha, reads the Click'n'Load data the page contains (the encrypted container and the
+  package name) and the page text, where it looks for an archive password, to show them in the
+  confirmation popup. It never solves or bypasses the captcha, and sends nothing without the user's confirmation in the popup. This
+  feature is turned off together with the Click'n'Load buttons feature, on the Options page.
+- **Container decryption**: encrypted CNL2 containers are decrypted locally in the browser (as
+  JDownloader does) only to show their links in the popup and let the user choose the hosters;
+  the resulting links are handled like any other link (sent only to the user's own JDownloader
+  instance and, once sent, recorded in the local history described below).
 - **Websites' Click'n'Load requests**: when a website sends links to a local JDownloader
   (`http://127.0.0.1:9666/flash/...`), usually because the user pressed its Click'n'Load
   button, the extension reads the data of that request only (links or encrypted container) and
